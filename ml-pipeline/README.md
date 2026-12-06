@@ -85,7 +85,6 @@ This makes sense for the business. A longer contract would generally be expected
 
 ## AI use
 
-**TODO (Alec): replace this with your own answer before submitting.**
 
-1. Which parts did you write yourself, and which did you have an AI write? Why did you split it that way?
-2. Name one thing the AI got wrong, left out, or that you had to change. If nothing, how did you check its work?
+1. Which parts did you write yourself, and which did you have an AI write? Why did you split it that way? : I used Claude to write the code for this assignment: the data cleaning, both workflows in discovery.py, and the FastAPI app in main.py. I focused on reviewing and understanding the results, then wrote up the analysis: the business problem, the comparison answers, the metric choice, and the prediction experiment. I split it this way because the code is mostly standard boilerplate from the class examples, while the decisions about which metric matters and whether predictions make business sense are the part that needed my judgment.
+2. Name one thing the AI got wrong, left out, or that you had to change. If nothing, how did you check its work? : One thing that had to be fixed: on the first run, PyCaret's Recall column was identical to Accuracy for every model. That happened because Churn was stored as "Yes"/"No" text, so PyCaret averaged recall across both classes instead of reporting it for churners. Encoding Churn as 1/0 fixed it, and real churn recall turned out to be about 0.55, not 0.80, which changed the answer about which metric matters most.
